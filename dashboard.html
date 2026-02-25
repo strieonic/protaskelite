@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — ProTask Elite</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <div id="page-loader" class="page-loader">
+    <div class="loader-logo">ProTask Elite</div>
+    <div class="loader-spinner"></div>
+  </div>
+
+  <div class="app-layout">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="sidebar-logo">
+        <div class="sidebar-logo-mark">⚡</div>
+        <span class="sidebar-logo-text">ProTask Elite</span>
+      </a>
+
+      <div class="sidebar-section-label">Main Menu</div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link active">
+          <span class="sidebar-link-icon">🏠</span>
+          Dashboard
+        </a>
+        <a href="#" class="sidebar-link" onclick="filterByTab('all');return false;">
+          <span class="sidebar-link-icon">📋</span>
+          All Tasks
+          <span class="sidebar-badge" id="total-badge">0</span>
+        </a>
+        <a href="#" class="sidebar-link" onclick="filterByTab('today');return false;">
+          <span class="sidebar-link-icon">📅</span>
+          Today
+        </a>
+        <a href="#" class="sidebar-link" onclick="filterByTab('overdue');return false;">
+          <span class="sidebar-link-icon">🔴</span>
+          Overdue
+        </a>
+        <a href="#" class="sidebar-link" onclick="filterByTab('completed');return false;">
+          <span class="sidebar-link-icon">✅</span>
+          Completed
+        </a>
+      </nav>
+
+      <div class="sidebar-section-label">Analytics</div>
+      <nav class="sidebar-nav">
+        <a href="#" class="sidebar-link">
+          <span class="sidebar-link-icon">📊</span>
+          Reports
+        </a>
+        <a href="#" class="sidebar-link">
+          <span class="sidebar-link-icon">⚡</span>
+          Activity
+        </a>
+      </nav>
+
+      <div class="sidebar-section-label">Account</div>
+      <nav class="sidebar-nav">
+        <a href="profile.html" class="sidebar-link">
+          <span class="sidebar-link-icon">👤</span>
+          Profile
+        </a>
+        <a href="settings.html" class="sidebar-link">
+          <span class="sidebar-link-icon">⚙️</span>
+          Settings
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="profile.html" class="sidebar-user">
+          <div class="avatar avatar-sm user-avatar"></div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name" data-user-name>Loading...</div>
+            <div class="sidebar-user-email" data-user-email>...</div>
+          </div>
+        </a>
+        <button id="logout-btn" class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px;color:var(--text-muted);">
+          🚪 Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Sidebar overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <main class="main-content">
+
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+          <h1 class="topbar-title">Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-search">
+            <span class="topbar-search-icon">🔍</span>
+            <input type="text" id="search-input" placeholder="Search tasks…">
+          </div>
+          <button class="topbar-btn theme-toggle" aria-label="Toggle theme">
+            <span class="theme-icon">☀️</span>
+          </button>
+          <button class="topbar-btn" aria-label="Notifications">
+            🔔 <span class="notif-dot"></span>
+          </button>
+          <a href="profile.html">
+            <div class="avatar avatar-sm user-avatar" style="cursor:pointer;"></div>
+          </a>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content">
+
+        <!-- Page Header -->
+        <div class="page-header">
+          <h1>Good morning, <span data-user-name style="background:var(--grad-accent);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">there</span> 👋</h1>
+          <p>Here's what's on your plate today.</p>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+          <div class="stat-card accent">
+            <div class="stat-card-top">
+              <span class="stat-label">Total Tasks</span>
+              <span class="stat-icon">📋</span>
+            </div>
+            <div class="stat-value" id="stat-total">0</div>
+            <div class="stat-change">↑ 12% from last week</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-card-top">
+              <span class="stat-label">Completed</span>
+              <span class="stat-icon">✅</span>
+            </div>
+            <div class="stat-value" id="stat-completed">0</div>
+            <div class="stat-change">↑ Great progress!</div>
+          </div>
+          <div class="stat-card cyan">
+            <div class="stat-card-top">
+              <span class="stat-label">Due Today</span>
+              <span class="stat-icon">📅</span>
+            </div>
+            <div class="stat-value" id="stat-today">0</div>
+            <div class="stat-change">Tasks need attention</div>
+          </div>
+          <div class="stat-card purple">
+            <div class="stat-card-top">
+              <span class="stat-label">Overdue</span>
+              <span class="stat-icon">⚠️</span>
+            </div>
+            <div class="stat-value" id="stat-overdue" style="background:var(--red);-webkit-background-clip:text;background-clip:text;">0</div>
+            <div class="stat-change down" id="overdue-msg">All good!</div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="panel" style="padding:20px 24px;margin-bottom:24px;display:flex;align-items:center;gap:20px;">
+          <div style="flex:1;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span style="font-size:0.88rem;font-weight:600;">Overall Completion</span>
+              <span style="font-size:0.88rem;font-weight:700;color:var(--accent-light);" id="progress-text">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm" id="open-add-modal" style="flex-shrink:0;">
+            + Add Task
+          </button>
+        </div>
+
+        <!-- Main Dashboard Grid -->
+        <div class="dashboard-grid">
+
+          <!-- Tasks Panel -->
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">Tasks</span>
+              <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">All</button>
+                <button class="filter-tab" data-filter="active">Active</button>
+                <button class="filter-tab" data-filter="completed">Done</button>
+                <button class="filter-tab" data-filter="today">Today</button>
+              </div>
+            </div>
+
+            <!-- Quick Add -->
+            <div class="quick-add">
+              <form id="quick-add-form">
+                <div class="quick-add-row">
+                  <input type="text" id="quick-add-input" class="quick-add-input" placeholder="Quick add a task…" autocomplete="off">
+                  <button type="submit" class="btn btn-primary btn-sm">Add</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Category Pills -->
+            <div style="padding:10px 16px 0;">
+              <div class="category-pills" id="category-pills"></div>
+            </div>
+
+            <!-- Task List -->
+            <div class="panel-body">
+              <div class="task-list" id="task-list">
+                <div class="task-empty">
+                  <div class="task-empty-icon">⏳</div>
+                  <div class="task-empty-text">Loading tasks…</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div style="display:flex;flex-direction:column;gap:24px;">
+
+            <!-- Activity Panel -->
+            <div class="panel">
+              <div class="panel-header">
+                <span class="panel-title">Activity</span>
+                <span class="badge badge-accent">Live</span>
+              </div>
+              <div class="panel-body">
+                <div class="activity-list" id="activity-list"></div>
+              </div>
+            </div>
+
+            <!-- Weekly Chart -->
+            <div class="panel">
+              <div class="panel-header">
+                <span class="panel-title">Weekly Progress</span>
+              </div>
+              <div class="chart-container">
+                <canvas id="weekly-chart"></canvas>
+              </div>
+            </div>
+
+            <!-- Category Chart -->
+            <div class="panel">
+              <div class="panel-header">
+                <span class="panel-title">By Category</span>
+              </div>
+              <div class="chart-container">
+                <canvas id="category-chart"></canvas>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div><!-- /page-content -->
+    </main>
+  </div>
+
+  <!-- ============ ADD TASK MODAL ============ -->
+  <div class="modal-overlay" id="add-task-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">✨ Create New Task</span>
+        <button class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <form id="add-task-form" class="task-form">
+        <div class="form-group">
+          <label class="form-label">Task title *</label>
+          <input type="text" id="task-title" class="form-input" placeholder="What needs to be done?" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea id="task-desc" class="form-input" placeholder="Add notes or details…" rows="3" style="resize:vertical;"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select id="task-category" class="select-input">
+              <option value="Work">💼 Work</option>
+              <option value="Personal">🏠 Personal</option>
+              <option value="Design">🎨 Design</option>
+              <option value="Development">💻 Development</option>
+              <option value="Marketing">📈 Marketing</option>
+              <option value="Research">🔬 Research</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Priority</label>
+            <select id="task-priority" class="select-input">
+              <option value="low">🔵 Low</option>
+              <option value="medium" selected>🟡 Medium</option>
+              <option value="high">🟠 High</option>
+              <option value="urgent">🔴 Urgent</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Due date</label>
+          <input type="date" id="task-due" class="form-input select-input">
+        </div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:4px;">
+          <button type="button" class="btn btn-secondary" onclick="UI.closeModal('add-task-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Task ✨</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ EDIT TASK MODAL ============ -->
+  <div class="modal-overlay" id="edit-task-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">✏️ Edit Task</span>
+        <button class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <form id="edit-task-form" class="task-form">
+        <input type="hidden" id="edit-task-id">
+        <div class="form-group">
+          <label class="form-label">Task title *</label>
+          <input type="text" id="edit-task-title" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea id="edit-task-desc" class="form-input" rows="3" style="resize:vertical;"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select id="edit-task-category" class="select-input">
+              <option value="Work">💼 Work</option>
+              <option value="Personal">🏠 Personal</option>
+              <option value="Design">🎨 Design</option>
+              <option value="Development">💻 Development</option>
+              <option value="Marketing">📈 Marketing</option>
+              <option value="Research">🔬 Research</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Priority</label>
+            <select id="edit-task-priority" class="select-input">
+              <option value="low">🔵 Low</option>
+              <option value="medium">🟡 Medium</option>
+              <option value="high">🟠 High</option>
+              <option value="urgent">🔴 Urgent</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Due date</label>
+          <input type="date" id="edit-task-due" class="form-input select-input">
+        </div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:4px;">
+          <button type="button" class="btn btn-secondary" onclick="UI.closeModal('edit-task-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FAB -->
+  <button id="open-add-modal-fab" class="btn btn-primary" style="position:fixed;bottom:28px;right:28px;width:56px;height:56px;border-radius:50%;font-size:1.4rem;padding:0;box-shadow:var(--shadow-accent-strong);z-index:150;" aria-label="Add Task">+</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/tasks.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script>
+    // Sidebar filter helper (called from sidebar links)
+    function filterByTab(filter) {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      const tab = document.querySelector(`.filter-tab[data-filter="${filter}"]`);
+      if (tab) { tab.classList.add('active'); tab.click(); }
+    }
+
+    // Update sidebar badge
+    const orig = window.refreshAll;
+    document.addEventListener('DOMContentLoaded', () => {
+      // Badge observer
+      setInterval(() => {
+        const stat = document.getElementById('stat-total');
+        const badge = document.getElementById('total-badge');
+        if (stat && badge) badge.textContent = stat.textContent;
+      }, 1000);
+    });
+  </script>
+</body>
+</html>

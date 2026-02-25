@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — ProTask Elite</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+
+  <div id="page-loader" class="page-loader">
+    <div class="loader-logo">ProTask Elite</div>
+    <div class="loader-spinner"></div>
+  </div>
+
+  <div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="sidebar-logo">
+        <div class="sidebar-logo-mark">⚡</div>
+        <span class="sidebar-logo-text">ProTask Elite</span>
+      </a>
+      <div class="sidebar-section-label">Main Menu</div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link">
+          <span class="sidebar-link-icon">🏠</span> Dashboard
+        </a>
+        <a href="dashboard.html" class="sidebar-link">
+          <span class="sidebar-link-icon">📋</span> All Tasks
+        </a>
+      </nav>
+      <div class="sidebar-section-label">Account</div>
+      <nav class="sidebar-nav">
+        <a href="profile.html" class="sidebar-link">
+          <span class="sidebar-link-icon">👤</span> Profile
+        </a>
+        <a href="settings.html" class="sidebar-link active">
+          <span class="sidebar-link-icon">⚙️</span> Settings
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="profile.html" class="sidebar-user">
+          <div class="avatar avatar-sm user-avatar"></div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name" data-user-name>Loading...</div>
+            <div class="sidebar-user-email" data-user-email>...</div>
+          </div>
+        </a>
+        <button id="logout-btn" class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px;color:var(--text-muted);">
+          🚪 Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+          <h1 class="topbar-title">Settings</h1>
+        </div>
+        <div class="topbar-right">
+          <button class="topbar-btn theme-toggle" aria-label="Toggle theme">
+            <span class="theme-icon">☀️</span>
+          </button>
+          <a href="profile.html">
+            <div class="avatar avatar-sm user-avatar" style="cursor:pointer;"></div>
+          </a>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div class="page-header">
+          <h1>Settings</h1>
+          <p>Manage your workspace preferences and account configuration.</p>
+        </div>
+
+        <div class="settings-layout">
+
+          <!-- Settings Nav -->
+          <nav class="settings-nav">
+            <a href="#" class="settings-nav-item active" data-section="general">⚙️ General</a>
+            <a href="#" class="settings-nav-item" data-section="notifications">🔔 Notifications</a>
+            <a href="#" class="settings-nav-item" data-section="privacy">🔐 Privacy</a>
+            <a href="#" class="settings-nav-item" data-section="workspace">🗂 Workspace</a>
+            <a href="#" class="settings-nav-item" data-section="danger">⚠️ Danger Zone</a>
+          </nav>
+
+          <!-- Settings Panels -->
+          <div class="settings-panels">
+
+            <!-- General -->
+            <div class="settings-panel-section show" id="section-general">
+              <div class="settings-card">
+                <div class="settings-card-header">
+                  <div class="settings-card-icon">🌙</div>
+                  <span class="settings-card-title">Appearance</span>
+                </div>
+                <div class="settings-card-body">
+                  <div class="toggle-switch">
+                    <div class="toggle-info">
+                      <div class="toggle-label">Dark Mode</div>
+                      <div class="toggle-desc">Switch between dark and light interface</div>
+                    </div>
+                    <div class="toggle-control on" id="dark-mode-toggle">
+                      <div class="toggle-thumb"></div>
+                    </div>
+                  </div>
+                  <div class="toggle-switch">
+                    <div class="toggle-info">
+                      <div class="toggle-label">Reduced Motion</div>
+                      <div class="toggle-desc">Minimize animations and transitions</div>
+                    </div>
+                    <div class="toggle-control" id="reduced-motion-toggle">
+                      <div class="toggle-thumb"></div>
+                    </div>
+                  </div>
+                  <div class="toggle-switch">
+                    <div class="toggle-info">
+                      <div class="toggle-label">Compact View</div>
+                      <div class="toggle-desc">Show more items with less spacing</div>
+                    </div>
+                    <div class="toggle-control" id="compact-toggle">
+                      <div class="toggle-thumb"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="settings-card">
+                <div class="settings-card-header">
+                  <div class="settings-card-icon">🌍</div>
+                  <span class="settings-card-title">Locale & Time</span>
+                </div>
+                <div class="settings-card-body">
+                  <div class="form-group">
+                    <label class="form-label">Language</label>
+                    <select class="select-input" style="width:100%;">
+                      <option>English (US)</option>
+                      <option>English (UK)</option>
+                      <option>French</option>
+                      <option>Spanish</option>
+                      <option>German</option>
+                      <option>Japanese</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Timezone</label>
+                    <select class="select-input" style="width:100%;">
+                      <option>UTC+00:00 London</option>
+                      <option>UTC-05:00 New York</option>
+                      <option>UTC-08:00 Los Angeles</option>
+                      <option>UTC+01:00 Paris</option>
+                      <option>UTC+05:30 Mumbai</option>
+                      <option>UTC+09:00 Tokyo</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Week starts on</label>
+                    <select class="select-input" style="width:100%;">
+                      <option>Monday</option>
+                      <option>Sunday</option>
+                      <option>Saturday</option>
+                    </select>
+                  </div>
+                  <button class="btn btn-primary btn-sm" onclick="UI.toast('Settings saved!','Preferences updated.','success')">Save Preferences</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Notifications -->
+            <div class="settings-panel-section" id="section-notifications">
+              <div class="settings-card">
+                <div class="settings-card-header">
+                  <div class="settings-card-icon">🔔</div>
+                  <span class="settings-card-title">Notification Preferences</span>
+                </div>
+                <div class="settings-card-body">
+                  <div class="toggle-switch">
+                    <div class="toggle-info">
+                      <div class="toggle-label">Email Notifications</div>
+                      <div class="toggle-desc">Receive updates via email</div>
+                    </div>
+                    <div class="toggle-control on" id="email-notif"><div class="toggle-thumb"></div></div>
+                  </div>
+                  <div class="toggle-switch">
+                    <div class="toggle-info">
+                      <div class="toggle-label">Push Notifications</div>
+                      <div class="toggle-desc">Browser push for due tasks</div>
+                    </div>
+                    <div class="toggle-control on" id="push-notif"><div class="toggle-thumb"></div></div>
+                  </div>
+                  <div class="toggle-switch">
+                    <div class="toggle-info">
+                      <div class="toggle-label">Daily Digest</div>
+                      <div class="toggle-desc">Morning summary of today's tasks</div>
+                    </div>
+                    <div class="toggle-control" id="digest-notif"><div class="toggle-thumb"></div></div>
+                  </div>
+                  <div class="toggle-switch">
+                    <div class="toggle-info">
+                      <div class="toggle-label">Overdue Reminders</div>
+                      <div class="toggle-desc">Alert when tasks pass their due date</div>
+                    </div>
+                    <div class="toggle-control on" id="overdue-notif"><div class="toggle-thumb"></div></div>
+                  </div>
+                  <div class="toggle-switch">
+                    <div class="toggle-info">
+                      <div class="toggle-label">Weekly Report</div>
+                      <div class="toggle-desc">Summary of your weekly productivity</div>
+                    </div>
+                    <div class="toggle-control" id="weekly-notif"><div class="toggle-thumb"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Privacy -->
+            <div class="settings-panel-section" id="section-privacy">
+              <div class="settings-card">
+                <div class="settings-card-header">
+                  <div class="settings-card-icon">🔒</div>
+                  <span class="settings-card-title">Privacy & Security</span>
+                </div>
+                <div class="settings-card-body">
+                  <div class="toggle-switch">
+                    <div class="toggle-info">
+                      <div class="toggle-label">Activity Tracking</div>
+                      <div class="toggle-desc">Track task completion patterns</div>
+                    </div>
+                    <div class="toggle-control on" id="activity-track"><div class="toggle-thumb"></div></div>
+                  </div>
+                  <div class="toggle-switch">
+                    <div class="toggle-info">
+                      <div class="toggle-label">Analytics Data</div>
+                      <div class="toggle-desc">Share anonymous usage data to improve ProTask</div>
+                    </div>
+                    <div class="toggle-control on" id="analytics-data"><div class="toggle-thumb"></div></div>
+                  </div>
+                  <div class="toggle-switch">
+                    <div class="toggle-info">
+                      <div class="toggle-label">Two-Factor Authentication</div>
+                      <div class="toggle-desc">Add an extra layer of security</div>
+                    </div>
+                    <div class="toggle-control" id="two-fa"><div class="toggle-thumb"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Workspace -->
+            <div class="settings-panel-section" id="section-workspace">
+              <div class="settings-card">
+                <div class="settings-card-header">
+                  <div class="settings-card-icon">🗂</div>
+                  <span class="settings-card-title">Workspace Defaults</span>
+                </div>
+                <div class="settings-card-body">
+                  <div class="form-group">
+                    <label class="form-label">Default Category</label>
+                    <select class="select-input" style="width:100%;">
+                      <option>Work</option>
+                      <option>Personal</option>
+                      <option>Design</option>
+                      <option>Development</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Default Priority</label>
+                    <select class="select-input" style="width:100%;">
+                      <option>Low</option>
+                      <option selected>Medium</option>
+                      <option>High</option>
+                      <option>Urgent</option>
+                    </select>
+                  </div>
+                  <div class="toggle-switch">
+                    <div class="toggle-info">
+                      <div class="toggle-label">Auto-archive Completed Tasks</div>
+                      <div class="toggle-desc">Archive tasks 7 days after completion</div>
+                    </div>
+                    <div class="toggle-control" id="auto-archive"><div class="toggle-thumb"></div></div>
+                  </div>
+                  <button class="btn btn-primary btn-sm" onclick="UI.toast('Workspace settings saved!','','success')">Save Workspace Settings</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Danger Zone -->
+            <div class="settings-panel-section" id="section-danger">
+              <div class="danger-zone">
+                <div class="danger-zone-title">⚠️ Danger Zone</div>
+                <div class="danger-item">
+                  <div>
+                    <div class="danger-item-label">Export All Data</div>
+                    <div class="danger-item-desc">Download all your tasks and account data as JSON</div>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" onclick="exportData()">Export</button>
+                </div>
+                <div class="danger-item">
+                  <div>
+                    <div class="danger-item-label">Clear All Tasks</div>
+                    <div class="danger-item-desc">Permanently delete all your tasks. This cannot be undone.</div>
+                  </div>
+                  <button class="btn btn-danger btn-sm" onclick="confirmClearTasks()">Clear Tasks</button>
+                </div>
+                <div class="danger-item">
+                  <div>
+                    <div class="danger-item-label">Delete Account</div>
+                    <div class="danger-item-desc">Permanently delete your account and all associated data</div>
+                  </div>
+                  <button class="btn btn-danger btn-sm" onclick="UI.toast('Contact support to delete your account.','','info')">Delete Account</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/tasks.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!Auth.requireAuth()) return;
+      UI.initTheme();
+      UI.hideLoader();
+      UI.initSidebar();
+
+      const user = Auth.getUser();
+      document.querySelectorAll('[data-user-name]').forEach(el => el.textContent = user.username);
+      document.querySelectorAll('[data-user-email]').forEach(el => el.textContent = user.email);
+      document.querySelectorAll('.user-avatar').forEach(el => {
+        if (user.avatar) {
+          el.style.background = 'none';
+          el.innerHTML = `<img src="${user.avatar}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+        } else {
+          el.textContent = UI.getInitials(user.username);
+        }
+      });
+
+      // Settings nav
+      document.querySelectorAll('.settings-nav-item').forEach(item => {
+        item.addEventListener('click', (e) => {
+          e.preventDefault();
+          document.querySelectorAll('.settings-nav-item').forEach(n => n.classList.remove('active'));
+          item.classList.add('active');
+          const section = item.dataset.section;
+          document.querySelectorAll('.settings-panel-section').forEach(s => s.classList.remove('show'));
+          document.getElementById(`section-${section}`)?.classList.add('show');
+        });
+      });
+
+      // Toggle switches
+      document.querySelectorAll('.toggle-control').forEach(toggle => {
+        toggle.addEventListener('click', () => {
+          toggle.classList.toggle('on');
+          UI.toast('Setting updated', '', 'success', 1500);
+        });
+      });
+
+      // Sync dark mode toggle with actual theme
+      const darkToggle = document.getElementById('dark-mode-toggle');
+      if (document.documentElement.getAttribute('data-theme') === 'light') {
+        darkToggle.classList.remove('on');
+      }
+      darkToggle.addEventListener('click', () => {
+        UI.toggleTheme();
+      });
+
+      // Theme toggle button in topbar
+      document.querySelectorAll('.theme-toggle').forEach(btn => btn.addEventListener('click', () => {
+        UI.toggleTheme();
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) darkToggle.classList.add('on');
+        else darkToggle.classList.remove('on');
+      }));
+
+      // Logout
+      document.getElementById('logout-btn')?.addEventListener('click', () => {
+        UI.toast('Signing out…', '', 'info', 1500);
+        setTimeout(Auth.logout, 1200);
+      });
+    });
+
+    function exportData() {
+      const user = Auth.getUser();
+      const tasks = JSON.parse(localStorage.getItem(`protask_tasks_${user.id}`) || '[]');
+      const data = { user: { username: user.username, email: user.email, createdAt: user.createdAt }, tasks, exportedAt: new Date().toISOString() };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'protask-export.json'; a.click();
+      URL.revokeObjectURL(url);
+      UI.toast('Data exported!', 'Your JSON file is downloading.', 'success');
+    }
+
+    function confirmClearTasks() {
+      if (confirm('Are you sure you want to delete ALL tasks? This cannot be undone.')) {
+        const user = Auth.getUser();
+        localStorage.removeItem(`protask_tasks_${user.id}`);
+        localStorage.removeItem(`protask_activity_${user.id}`);
+        UI.toast('All tasks cleared.', '', 'info');
+      }
+    }
+  </script>
+</body>
+</html>

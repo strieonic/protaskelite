@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — ProTask Elite</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+  <div id="page-loader" class="page-loader">
+    <div class="loader-logo">ProTask Elite</div>
+    <div class="loader-spinner"></div>
+  </div>
+
+  <button class="theme-toggle" style="position:fixed;top:24px;right:24px;z-index:200;" aria-label="Toggle theme">
+    <span class="theme-icon">☀️</span>
+  </button>
+
+  <div class="auth-page">
+    <div class="auth-orb auth-orb-1"></div>
+    <div class="auth-orb auth-orb-2"></div>
+
+    <div class="auth-container">
+      <div class="auth-logo">
+        <a href="index.html" class="auth-logo-mark" title="Home">⚡</a>
+        <div class="auth-logo-text">ProTask <span>Elite</span></div>
+      </div>
+
+      <div class="auth-card">
+        <h1 class="auth-card-title">Create your account</h1>
+        <p class="auth-card-sub">Join 50,000+ teams shipping faster with ProTask</p>
+
+        <form class="auth-form" id="register-form" novalidate>
+          <div class="form-group">
+            <label class="form-label">Full name</label>
+            <div class="input-wrapper">
+              <input type="text" id="reg-username" class="form-input" placeholder="Alex Rivera" autocomplete="name" required>
+              <span class="input-icon">👤</span>
+            </div>
+            <span class="form-error" id="name-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Work email</label>
+            <div class="input-wrapper">
+              <input type="email" id="reg-email" class="form-input" placeholder="alex@company.com" autocomplete="email" required>
+              <span class="input-icon">📧</span>
+            </div>
+            <span class="form-error" id="email-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <div class="input-wrapper">
+              <input type="password" id="reg-password" class="form-input" placeholder="Min. 8 characters" autocomplete="new-password" required>
+              <span class="input-icon">🔒</span>
+              <button type="button" class="input-toggle" id="toggle-password" aria-label="Toggle password">👁️</button>
+            </div>
+            <!-- Password strength -->
+            <div class="password-strength" id="pwd-strength" style="display:none;">
+              <div class="strength-bar" id="sb1"></div>
+              <div class="strength-bar" id="sb2"></div>
+              <div class="strength-bar" id="sb3"></div>
+              <div class="strength-bar" id="sb4"></div>
+              <span class="strength-label" id="strength-label">Weak</span>
+            </div>
+            <span class="form-error" id="password-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Confirm password</label>
+            <div class="input-wrapper">
+              <input type="password" id="reg-confirm" class="form-input" placeholder="Repeat your password" autocomplete="new-password" required>
+              <span class="input-icon">🔐</span>
+            </div>
+            <span class="form-error" id="confirm-error"></span>
+          </div>
+
+          <div class="checkbox-group">
+            <div class="checkbox-custom" id="terms-check" onclick="toggleTerms()"></div>
+            <div class="checkbox-label" onclick="toggleTerms()">
+              I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+            </div>
+          </div>
+          <span class="form-error" id="terms-error"></span>
+
+          <span class="form-error" id="general-error" style="font-size:0.85rem;text-align:center;display:none;"></span>
+
+          <button type="submit" class="btn btn-primary btn-full" id="register-btn">
+            Create Free Account
+          </button>
+        </form>
+
+        <div class="auth-footer">
+          Already have an account? <a href="login.html">Sign in →</a>
+        </div>
+      </div>
+
+      <p style="text-align:center;margin-top:20px;font-size:0.75rem;color:var(--text-muted);">
+        Free forever · No credit card · Cancel anytime · <a href="index.html" style="color:var(--text-muted);">← Back to home</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    let termsAccepted = false;
+
+    function toggleTerms() {
+      termsAccepted = !termsAccepted;
+      const check = document.getElementById('terms-check');
+      check.classList.toggle('checked', termsAccepted);
+      check.textContent = termsAccepted ? '✓' : '';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      UI.initTheme();
+      UI.hideLoader();
+
+      if (Auth.isAuthenticated()) window.location.href = 'dashboard.html';
+
+      document.querySelector('.theme-toggle').addEventListener('click', UI.toggleTheme);
+
+      // Password toggle
+      const pwdInput = document.getElementById('reg-password');
+      const pwdToggle = document.getElementById('toggle-password');
+      pwdToggle?.addEventListener('click', () => {
+        const isText = pwdInput.type === 'text';
+        pwdInput.type = isText ? 'password' : 'text';
+        pwdToggle.textContent = isText ? '👁️' : '🙈';
+      });
+
+      // Password strength
+      pwdInput.addEventListener('input', () => {
+        const val = pwdInput.value;
+        const strengthDiv = document.getElementById('pwd-strength');
+        if (!val) { strengthDiv.style.display = 'none'; return; }
+        strengthDiv.style.display = 'flex';
+
+        let score = 0;
+        if (val.length >= 8) score++;
+        if (/[A-Z]/.test(val)) score++;
+        if (/[0-9]/.test(val)) score++;
+        if (/[^A-Za-z0-9]/.test(val)) score++;
+
+        const bars = ['sb1','sb2','sb3','sb4'];
+        const labels = ['','Weak','Fair','Strong','Very Strong'];
+        const cls = ['','weak','medium','strong','strong'];
+
+        bars.forEach((id, i) => {
+          const bar = document.getElementById(id);
+          bar.className = 'strength-bar';
+          if (i < score) bar.classList.add(cls[score]);
+        });
+        document.getElementById('strength-label').textContent = labels[score];
+        document.getElementById('strength-label').style.color = ['','var(--red)','var(--yellow)','var(--green)','var(--green)'][score];
+      });
+
+      // Form submit
+      document.getElementById('register-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const username = document.getElementById('reg-username').value.trim();
+        const email = document.getElementById('reg-email').value.trim();
+        const password = document.getElementById('reg-password').value;
+        const confirm = document.getElementById('reg-confirm').value;
+
+        // Reset
+        document.querySelectorAll('.form-error').forEach(e => { e.classList.remove('show'); e.style.display = ''; });
+        document.querySelectorAll('.form-input').forEach(e => e.classList.remove('error'));
+        document.getElementById('general-error').style.display = 'none';
+
+        let valid = true;
+        const setError = (id, msg, inputId) => {
+          const el = document.getElementById(id);
+          el.textContent = msg;
+          el.classList.add('show');
+          if (inputId) document.getElementById(inputId)?.classList.add('error');
+          valid = false;
+        };
+
+        if (!username || username.length < 2) setError('name-error', 'Name must be at least 2 characters', 'reg-username');
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) setError('email-error', 'Enter a valid email address', 'reg-email');
+        if (!password || password.length < 8) setError('password-error', 'Password must be at least 8 characters', 'reg-password');
+        if (password !== confirm) setError('confirm-error', 'Passwords do not match', 'reg-confirm');
+        if (!termsAccepted) setError('terms-error', 'Please accept the terms to continue');
+
+        if (!valid) return;
+
+        const btn = document.getElementById('register-btn');
+        btn.disabled = true;
+        btn.textContent = 'Creating account…';
+
+        setTimeout(() => {
+          const result = Auth.register({ username, email, password });
+          if (result.success) {
+            UI.toast('Account created! 🎉', 'Welcome to ProTask Elite', 'success', 2000);
+            setTimeout(() => window.location.href = 'dashboard.html', 1000);
+          } else {
+            document.getElementById('general-error').textContent = result.error;
+            document.getElementById('general-error').style.display = 'block';
+            btn.disabled = false;
+            btn.textContent = 'Create Free Account';
+          }
+        }, 700);
+      });
+    });
+  </script>
+</body>
+</html>

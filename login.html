@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — ProTask Elite</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+  <div id="page-loader" class="page-loader">
+    <div class="loader-logo">ProTask Elite</div>
+    <div class="loader-spinner"></div>
+  </div>
+
+  <button class="theme-toggle" style="position:fixed;top:24px;right:24px;z-index:200;" aria-label="Toggle theme">
+    <span class="theme-icon">☀️</span>
+  </button>
+
+  <div class="auth-page">
+    <div class="auth-orb auth-orb-1"></div>
+    <div class="auth-orb auth-orb-2"></div>
+
+    <div class="auth-container">
+      <div class="auth-logo">
+        <a href="index.html" class="auth-logo-mark" title="Home">⚡</a>
+        <div class="auth-logo-text">ProTask <span>Elite</span></div>
+      </div>
+
+      <div class="auth-card">
+        <h1 class="auth-card-title">Welcome back</h1>
+        <p class="auth-card-sub">Sign in to continue to your workspace</p>
+
+        <form class="auth-form" id="login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label">Email address</label>
+            <div class="input-wrapper">
+              <input type="email" id="login-email" class="form-input" placeholder="you@company.com" autocomplete="email" required>
+              <span class="input-icon">📧</span>
+            </div>
+            <span class="form-error" id="email-error"></span>
+          </div>
+
+          <div class="form-group">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <label class="form-label">Password</label>
+              <a href="#" style="font-size:0.78rem;color:var(--accent-light);">Forgot password?</a>
+            </div>
+            <div class="input-wrapper">
+              <input type="password" id="login-password" class="form-input" placeholder="Enter your password" autocomplete="current-password" required>
+              <span class="input-icon">🔒</span>
+              <button type="button" class="input-toggle" id="toggle-password" aria-label="Toggle password">👁️</button>
+            </div>
+            <span class="form-error" id="password-error"></span>
+          </div>
+
+          <span class="form-error" id="general-error" style="font-size:0.85rem;text-align:center;display:none;"></span>
+
+          <button type="submit" class="btn btn-primary btn-full" id="login-btn">
+            <span id="login-btn-text">Sign In</span>
+            <span id="login-btn-spinner" style="display:none;">⏳</span>
+          </button>
+
+          <div class="auth-divider">or continue with</div>
+
+          <div style="display:flex;gap:10px;">
+            <button type="button" class="btn btn-secondary btn-full" style="flex:1;" onclick="demoLogin()">
+              🚀 Demo Account
+            </button>
+          </div>
+        </form>
+
+        <div class="auth-footer">
+          Don't have an account? <a href="register.html">Create one free →</a>
+        </div>
+      </div>
+
+      <p style="text-align:center;margin-top:20px;font-size:0.75rem;color:var(--text-muted);">
+        Protected by enterprise-grade security · <a href="index.html" style="color:var(--text-muted);">← Back to home</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      UI.initTheme();
+      UI.hideLoader();
+
+      // Redirect if already logged in
+      if (Auth.isAuthenticated()) window.location.href = 'dashboard.html';
+
+      // Theme toggle
+      document.querySelector('.theme-toggle').addEventListener('click', UI.toggleTheme);
+
+      // Password toggle
+      const pwdInput = document.getElementById('login-password');
+      const pwdToggle = document.getElementById('toggle-password');
+      pwdToggle?.addEventListener('click', () => {
+        const isText = pwdInput.type === 'text';
+        pwdInput.type = isText ? 'password' : 'text';
+        pwdToggle.textContent = isText ? '👁️' : '🙈';
+      });
+
+      // Form submit
+      document.getElementById('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value.trim();
+        const password = document.getElementById('login-password').value;
+        const errEl = document.getElementById('general-error');
+
+        // Reset errors
+        errEl.style.display = 'none';
+        document.querySelectorAll('.form-error').forEach(e => e.classList.remove('show'));
+        document.querySelectorAll('.form-input').forEach(e => e.classList.remove('error'));
+
+        let valid = true;
+        if (!email) {
+          document.getElementById('email-error').textContent = 'Email is required';
+          document.getElementById('email-error').classList.add('show');
+          document.getElementById('login-email').classList.add('error');
+          valid = false;
+        }
+        if (!password) {
+          document.getElementById('password-error').textContent = 'Password is required';
+          document.getElementById('password-error').classList.add('show');
+          document.getElementById('login-password').classList.add('error');
+          valid = false;
+        }
+        if (!valid) return;
+
+        const btn = document.getElementById('login-btn');
+        btn.disabled = true;
+        document.getElementById('login-btn-text').textContent = 'Signing in…';
+
+        setTimeout(() => {
+          const result = Auth.login({ email, password });
+          if (result.success) {
+            UI.toast('Welcome back! 👋', result.user.username, 'success', 1500);
+            setTimeout(() => window.location.href = 'dashboard.html', 900);
+          } else {
+            errEl.textContent = result.error;
+            errEl.style.display = 'block';
+            btn.disabled = false;
+            document.getElementById('login-btn-text').textContent = 'Sign In';
+          }
+        }, 600);
+      });
+    });
+
+    function demoLogin() {
+      // Create demo account if needed
+      const demoEmail = 'demo@protask.elite';
+      const demoPass = 'Demo1234!';
+      const demoName = 'Alex Rivera';
+
+      // Try register first (will fail silently if exists)
+      Auth.register({ username: demoName, email: demoEmail, password: demoPass });
+
+      const result = Auth.login({ email: demoEmail, password: demoPass });
+      if (result.success) {
+        UI.toast('Demo mode activated! 🚀', 'Exploring ProTask Elite', 'success', 1500);
+        setTimeout(() => window.location.href = 'dashboard.html', 900);
+      }
+    }
+  </script>
+</body>
+</html>

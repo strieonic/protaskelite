@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProTask Elite — The Future of Productivity</title>
+  <meta name="description" content="The professional task management platform built for high-performance teams.">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div id="page-loader" class="page-loader">
+    <div class="loader-logo">ProTask Elite</div>
+    <div class="loader-spinner"></div>
+  </div>
+
+  <!-- 3D Canvas Background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark">⚡</div>
+      <span class="nav-logo-text">ProTask <span>Elite</span></span>
+    </a>
+
+    <div class="nav-links">
+      <a href="#features" class="nav-link">Features</a>
+      <a href="#pricing" class="nav-link">Pricing</a>
+      <a href="#about" class="nav-link">About</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" aria-label="Toggle theme">
+        <span class="theme-icon">☀️</span>
+      </button>
+      <a href="login.html" class="btn btn-ghost btn-sm">Sign In</a>
+      <a href="register.html" class="btn btn-primary btn-sm">Get Started Free</a>
+    </div>
+
+    <div class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <!-- Parallax orbs -->
+    <div class="parallax-layer" data-parallax="0.15" style="width:600px;height:600px;top:-200px;left:-200px;background:radial-gradient(circle,rgba(99,102,241,0.08),transparent 70%);z-index:0;"></div>
+    <div class="parallax-layer" data-parallax="0.08" style="width:400px;height:400px;bottom:-100px;right:-100px;background:radial-gradient(circle,rgba(34,211,238,0.06),transparent 70%);z-index:0;"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Now in Public Beta — Join 50,000+ teams
+      </div>
+
+      <h1 class="hero-title">
+        <span class="hero-title-line">Ship faster.</span>
+        <span class="hero-title-gradient">Stay focused.</span>
+        <span class="hero-title-line">Win together.</span>
+      </h1>
+
+      <p class="hero-sub">
+        ProTask Elite transforms how high-performance teams plan, track, and deliver work — with powerful automation, real-time collaboration, and intelligent insights.
+      </p>
+
+      <div class="hero-actions">
+        <a href="register.html" class="btn btn-primary btn-hero" id="cta-login">
+          Start for Free — No CC required
+        </a>
+        <a href="#features" class="btn btn-secondary btn-hero">
+          See How It Works →
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-value"><span data-counter="50">0</span>K+</div>
+          <div class="hero-stat-label">Active Teams</div>
+        </div>
+        <div>
+          <div class="hero-stat-value"><span data-counter="2">0</span>M+</div>
+          <div class="hero-stat-label">Tasks Completed</div>
+        </div>
+        <div>
+          <div class="hero-stat-value"><span data-counter="99">0</span>%</div>
+          <div class="hero-stat-label">Uptime SLA</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="features-header">
+        <span class="section-tag reveal">✦ Everything You Need</span>
+        <h2 class="section-title reveal reveal-delay-1">Built for the way teams<br>actually work</h2>
+        <p class="section-sub reveal reveal-delay-2">From solo sprints to enterprise deployments — ProTask Elite scales with your ambition and grows with your workflow.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon purple">🧠</div>
+          <h3 class="feature-title">AI-Powered Prioritization</h3>
+          <p class="feature-desc">Intelligent workload analysis surfaces what matters most, automatically re-orders your day, and flags blockers before they derail you.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon cyan">⚡</div>
+          <h3 class="feature-title">Real-Time Collaboration</h3>
+          <p class="feature-desc">Live cursors, instant updates, threaded comments, and frictionless task handoffs — your team stays in perfect sync, always.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="feature-icon green">📊</div>
+          <h3 class="feature-title">Advanced Analytics</h3>
+          <p class="feature-desc">Track velocity, burndown rates, team capacity, and project health with stunning, interactive dashboards built for decision-makers.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon yellow">🔗</div>
+          <h3 class="feature-title">2,000+ Integrations</h3>
+          <p class="feature-desc">GitHub, Slack, Notion, Figma, Linear, Jira — ProTask connects your entire stack and keeps everything in sync without the copy-paste.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon red">🔐</div>
+          <h3 class="feature-title">Enterprise Security</h3>
+          <p class="feature-desc">SOC 2 Type II, SSO, SAML, granular RBAC, audit logs, and data residency controls. Your data stays yours, always encrypted in transit and at rest.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="feature-icon indigo">🚀</div>
+          <h3 class="feature-title">Blazing Performance</h3>
+          <p class="feature-desc">Optimistic UI, offline-first architecture, and edge-deployed infrastructure means ProTask loads in under 200ms — anywhere in the world.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="pricing-header">
+        <span class="section-tag reveal">✦ Simple Pricing</span>
+        <h2 class="section-title reveal reveal-delay-1">Transparent plans,<br>zero surprises</h2>
+        <p class="section-sub reveal reveal-delay-2">Start free, scale when ready. No hidden fees, no seat minimums, no contracts.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card reveal">
+          <div class="pricing-plan">Starter</div>
+          <div class="pricing-price"><sup>$</sup>0</div>
+          <div class="pricing-period">Forever free · No credit card</div>
+          <div class="pricing-features">
+            <div class="pricing-feature"><span class="pricing-feature-icon">✓</span> Up to 3 projects</div>
+            <div class="pricing-feature"><span class="pricing-feature-icon">✓</span> 50 tasks per project</div>
+            <div class="pricing-feature"><span class="pricing-feature-icon">✓</span> Basic analytics</div>
+            <div class="pricing-feature"><span class="pricing-feature-icon">✓</span> Community support</div>
+          </div>
+          <a href="register.html" class="btn btn-secondary btn-full">Get Started Free</a>
+        </div>
+
+        <div class="pricing-card featured reveal reveal-delay-1">
+          <div class="pricing-popular">Most Popular</div>
+          <div class="pricing-plan">Pro</div>
+          <div class="pricing-price"><sup>$</sup>19</div>
+          <div class="pricing-period">per seat / month · billed annually</div>
+          <div class="pricing-features">
+            <div class="pricing-feature"><span class="pricing-feature-icon">✓</span> Unlimited projects</div>
+            <div class="pricing-feature"><span class="pricing-feature-icon">✓</span> Unlimited tasks</div>
+            <div class="pricing-feature"><span class="pricing-feature-icon">✓</span> Advanced analytics</div>
+            <div class="pricing-feature"><span class="pricing-feature-icon">✓</span> Priority support</div>
+            <div class="pricing-feature"><span class="pricing-feature-icon">✓</span> 500+ integrations</div>
+          </div>
+          <a href="register.html" class="btn btn-primary btn-full">Start 14-Day Trial</a>
+        </div>
+
+        <div class="pricing-card reveal reveal-delay-2">
+          <div class="pricing-plan">Enterprise</div>
+          <div class="pricing-price" style="font-size:2rem;">Custom</div>
+          <div class="pricing-period">Tailored to your org</div>
+          <div class="pricing-features">
+            <div class="pricing-feature"><span class="pricing-feature-icon">✓</span> SSO + SAML</div>
+            <div class="pricing-feature"><span class="pricing-feature-icon">✓</span> RBAC + audit logs</div>
+            <div class="pricing-feature"><span class="pricing-feature-icon">✓</span> SLA guarantee</div>
+            <div class="pricing-feature"><span class="pricing-feature-icon">✓</span> Dedicated CSM</div>
+            <div class="pricing-feature"><span class="pricing-feature-icon">✓</span> On-prem option</div>
+          </div>
+          <a href="#" class="btn btn-secondary btn-full">Talk to Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta-section reveal" id="about">
+    <div class="container">
+      <h2 class="cta-title">Ready to do your<br>best work?</h2>
+      <p class="cta-sub">Join thousands of teams who chose ProTask Elite to move faster, stay aligned, and ship with confidence.</p>
+      <div class="hero-actions">
+        <a href="register.html" class="btn btn-primary btn-hero">Create Free Account</a>
+        <a href="login.html" class="btn btn-secondary btn-hero">Sign In</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="nav-logo" style="margin-bottom:0;">
+          <div class="nav-logo-mark">⚡</div>
+          <span class="nav-logo-text">ProTask <span>Elite</span></span>
+        </a>
+        <p class="footer-brand-desc">The modern productivity platform for high-performance teams. Plan, track, and ship with clarity.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn">𝕏</a>
+          <a href="#" class="social-btn">in</a>
+          <a href="#" class="social-btn">gh</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Product</div>
+        <div class="footer-links">
+          <a href="#features" class="footer-link">Features</a>
+          <a href="#pricing" class="footer-link">Pricing</a>
+          <a href="#" class="footer-link">Changelog</a>
+          <a href="#" class="footer-link">Roadmap</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="#" class="footer-link">About</a>
+          <a href="#" class="footer-link">Blog</a>
+          <a href="#" class="footer-link">Careers</a>
+          <a href="#" class="footer-link">Press</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Legal</div>
+        <div class="footer-links">
+          <a href="#" class="footer-link">Privacy</a>
+          <a href="#" class="footer-link">Terms</a>
+          <a href="#" class="footer-link">Security</a>
+          <a href="#" class="footer-link">Cookies</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 ProTask Elite. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#" class="footer-bottom-link">Privacy</a>
+        <a href="#" class="footer-bottom-link">Terms</a>
+        <a href="#" class="footer-bottom-link">Status</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/three-bg.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — ProTask Elite</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+
+  <div id="page-loader" class="page-loader">
+    <div class="loader-logo">ProTask Elite</div>
+    <div class="loader-spinner"></div>
+  </div>
+
+  <div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="sidebar-logo">
+        <div class="sidebar-logo-mark">⚡</div>
+        <span class="sidebar-logo-text">ProTask Elite</span>
+      </a>
+      <div class="sidebar-section-label">Main Menu</div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link">
+          <span class="sidebar-link-icon">🏠</span> Dashboard
+        </a>
+        <a href="dashboard.html" class="sidebar-link">
+          <span class="sidebar-link-icon">📋</span> All Tasks
+        </a>
+      </nav>
+      <div class="sidebar-section-label">Account</div>
+      <nav class="sidebar-nav">
+        <a href="profile.html" class="sidebar-link active">
+          <span class="sidebar-link-icon">👤</span> Profile
+        </a>
+        <a href="settings.html" class="sidebar-link">
+          <span class="sidebar-link-icon">⚙️</span> Settings
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="profile.html" class="sidebar-user">
+          <div class="avatar avatar-sm user-avatar"></div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name" data-user-name>Loading...</div>
+            <div class="sidebar-user-email" data-user-email>...</div>
+          </div>
+        </a>
+        <button id="logout-btn" class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px;color:var(--text-muted);">
+          🚪 Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+          <h1 class="topbar-title">My Profile</h1>
+        </div>
+        <div class="topbar-right">
+          <button class="topbar-btn theme-toggle" aria-label="Toggle theme">
+            <span class="theme-icon">☀️</span>
+          </button>
+          <a href="profile.html">
+            <div class="avatar avatar-sm user-avatar" style="cursor:pointer;"></div>
+          </a>
+        </div>
+      </header>
+
+      <div class="page-content">
+
+        <!-- Profile Header Card -->
+        <div class="profile-header-card">
+          <div class="profile-header-bg"></div>
+
+          <div class="avatar-upload-wrapper" onclick="document.getElementById('avatar-input').click()">
+            <div class="avatar avatar-xl user-avatar" id="main-avatar"></div>
+            <div class="avatar-upload-overlay">📷</div>
+            <input type="file" id="avatar-input" accept="image/*">
+          </div>
+
+          <div class="profile-header-info">
+            <div class="profile-name" id="profile-name">Loading…</div>
+            <div class="profile-role">Pro Member · Joined <span id="profile-joined">—</span></div>
+            <div class="profile-badges">
+              <span class="badge badge-accent">⚡ Pro</span>
+              <span class="badge badge-green">✅ Verified</span>
+              <span class="badge badge-cyan">🔥 Active</span>
+            </div>
+          </div>
+
+          <div>
+            <button class="btn btn-primary btn-sm" onclick="document.getElementById('edit-profile-form').scrollIntoView({behavior:'smooth'})">
+              ✏️ Edit Profile
+            </button>
+          </div>
+        </div>
+
+        <!-- Mini Stats -->
+        <div class="profile-stats-row">
+          <div class="mini-stat-card">
+            <div class="mini-stat-value" id="ps-total">—</div>
+            <div class="mini-stat-label">Total Tasks</div>
+          </div>
+          <div class="mini-stat-card">
+            <div class="mini-stat-value" id="ps-done">—</div>
+            <div class="mini-stat-label">Completed</div>
+          </div>
+          <div class="mini-stat-card">
+            <div class="mini-stat-value" id="ps-rate">—%</div>
+            <div class="mini-stat-label">Completion Rate</div>
+          </div>
+          <div class="mini-stat-card">
+            <div class="mini-stat-value" id="ps-streak">🔥 7</div>
+            <div class="mini-stat-label">Day Streak</div>
+          </div>
+        </div>
+
+        <!-- Edit Profile Form + Preferences -->
+        <div class="profile-grid">
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <div class="settings-card-icon">👤</div>
+              <span class="settings-card-title">Personal Information</span>
+            </div>
+            <div class="settings-card-body">
+              <form id="edit-profile-form" style="display:flex;flex-direction:column;gap:16px;">
+                <div class="form-group">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" id="edit-name" class="form-input" placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email Address</label>
+                  <input type="email" id="edit-email" class="form-input" placeholder="Your email">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Job Title</label>
+                  <input type="text" id="edit-role" class="form-input" placeholder="e.g. Product Designer">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Bio</label>
+                  <textarea id="edit-bio" class="form-input" placeholder="Tell us about yourself…" rows="3" style="resize:vertical;"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+              </form>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:24px;">
+            <!-- Theme Card -->
+            <div class="settings-card">
+              <div class="settings-card-header">
+                <div class="settings-card-icon">🎨</div>
+                <span class="settings-card-title">Appearance</span>
+              </div>
+              <div class="settings-card-body">
+                <div class="form-group">
+                  <label class="form-label">Theme</label>
+                  <div style="display:flex;gap:10px;margin-top:6px;">
+                    <button class="btn btn-secondary btn-sm theme-opt" data-t="dark" style="flex:1;">🌙 Dark</button>
+                    <button class="btn btn-secondary btn-sm theme-opt" data-t="light" style="flex:1;">☀️ Light</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Accent Color</label>
+                  <div class="theme-colors" style="margin-top:8px;">
+                    <div class="theme-color-btn selected" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);" title="Indigo"></div>
+                    <div class="theme-color-btn" style="background:linear-gradient(135deg,#22d3ee,#06b6d4);" title="Cyan"></div>
+                    <div class="theme-color-btn" style="background:linear-gradient(135deg,#10b981,#059669);" title="Green"></div>
+                    <div class="theme-color-btn" style="background:linear-gradient(135deg,#f59e0b,#d97706);" title="Amber"></div>
+                    <div class="theme-color-btn" style="background:linear-gradient(135deg,#ef4444,#dc2626);" title="Red"></div>
+                    <div class="theme-color-btn" style="background:linear-gradient(135deg,#a855f7,#9333ea);" title="Purple"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Account Card -->
+            <div class="settings-card">
+              <div class="settings-card-header">
+                <div class="settings-card-icon">🔐</div>
+                <span class="settings-card-title">Security</span>
+              </div>
+              <div class="settings-card-body">
+                <div class="form-group">
+                  <label class="form-label">Current Password</label>
+                  <input type="password" class="form-input" placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">New Password</label>
+                  <input type="password" class="form-input" placeholder="Enter new password">
+                </div>
+                <button class="btn btn-secondary btn-sm">Update Password</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/tasks.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!Auth.requireAuth()) return;
+      UI.initTheme();
+      UI.hideLoader();
+      UI.initSidebar();
+
+      const user = Auth.getUser();
+      const stats = TaskManager.getStats();
+
+      // Populate user
+      const populate = () => {
+        document.querySelectorAll('[data-user-name]').forEach(el => el.textContent = user.username);
+        document.querySelectorAll('[data-user-email]').forEach(el => el.textContent = user.email);
+        document.getElementById('profile-name').textContent = user.username;
+        document.getElementById('profile-joined').textContent = new Date(user.createdAt).toLocaleDateString('en', { month: 'long', year: 'numeric' });
+
+        // Stats
+        document.getElementById('ps-total').textContent = stats.total;
+        document.getElementById('ps-done').textContent = stats.completed;
+        document.getElementById('ps-rate').textContent = stats.completionRate + '%';
+
+        // Form
+        document.getElementById('edit-name').value = user.username || '';
+        document.getElementById('edit-email').value = user.email || '';
+        document.getElementById('edit-role').value = user.role || '';
+        document.getElementById('edit-bio').value = user.bio || '';
+
+        // Avatars
+        document.querySelectorAll('.user-avatar').forEach(el => {
+          if (user.avatar) {
+            el.style.background = 'none';
+            el.innerHTML = `<img src="${user.avatar}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+          } else {
+            el.textContent = UI.getInitials(user.username);
+          }
+        });
+      };
+      populate();
+
+      // Avatar upload
+      document.getElementById('avatar-input').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const dataUrl = ev.target.result;
+          Auth.updateUser({ avatar: dataUrl });
+          document.querySelectorAll('.user-avatar').forEach(el => {
+            el.style.background = 'none';
+            el.innerHTML = `<img src="${dataUrl}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+          });
+          UI.toast('Avatar updated!', '', 'success');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Edit profile form
+      document.getElementById('edit-profile-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        Auth.updateUser({
+          username: document.getElementById('edit-name').value.trim(),
+          email: document.getElementById('edit-email').value.trim(),
+          role: document.getElementById('edit-role').value.trim(),
+          bio: document.getElementById('edit-bio').value.trim()
+        });
+        document.querySelectorAll('[data-user-name]').forEach(el => el.textContent = document.getElementById('edit-name').value.trim());
+        document.getElementById('profile-name').textContent = document.getElementById('edit-name').value.trim();
+        UI.toast('Profile saved!', 'Your changes have been applied.', 'success');
+      });
+
+      // Theme options
+      document.querySelectorAll('.theme-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.t;
+          document.documentElement.setAttribute('data-theme', t);
+          localStorage.setItem('protask_theme', t);
+          document.querySelectorAll('.theme-icon').forEach(i => i.textContent = t === 'dark' ? '☀️' : '🌙');
+        });
+      });
+
+      // Color buttons (cosmetic)
+      document.querySelectorAll('.theme-color-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.theme-color-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          UI.toast('Color updated!', '', 'success');
+        });
+      });
+
+      // Theme toggle
+      document.querySelectorAll('.theme-toggle').forEach(btn => btn.addEventListener('click', UI.toggleTheme));
+
+      // Logout
+      document.getElementById('logout-btn')?.addEventListener('click', () => {
+        UI.toast('Signing out…', '', 'info', 1500);
+        setTimeout(Auth.logout, 1200);
+      });
+    });
+  </script>
+</body>
+</html>
